@@ -26,6 +26,9 @@ def main():
     # The premise must be unmistakable on the first read: the phone
     # names its 3% battery before the punchline lands.
     assert LINE.startswith("I'm at 3%:")
+    # The concrete stake and the closing twist are the joke; guard
+    # both so a future edit cannot flatten it into a generic quip.
+    assert "47 open tabs" in LINE and LINE.endswith("swore you'd cook.")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
